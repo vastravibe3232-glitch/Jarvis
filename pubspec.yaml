@@ -1,0 +1,41 @@
+name: hud
+description: J.A.R.V.I.S. OS - Stark-style tactical HUD assistant for Android.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Telemetry
+  battery_plus: ^6.2.0
+  connectivity_plus: ^6.1.0
+  geolocator: ^13.0.2
+  permission_handler: ^12.0.0
+
+  # Voice pipeline
+  speech_to_text: ^7.0.0
+  flutter_tts: ^4.2.0
+  noise_meter: ^5.0.2
+
+  # LLM brain + secure key storage
+  http: ^1.2.0
+  flutter_secure_storage: ^9.2.4
+
+  # Vision scanner
+  camera: ^0.11.0
+
+  # Encrypted memory vault (AES via Hive, key kept in secure storage)
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
