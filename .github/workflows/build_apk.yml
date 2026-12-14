@@ -12,13 +12,27 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
 
-      - name: Organize flat root files into folders
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Organize project and generate Android v2 files
         run: |
-          mkdir -p lib android/app/src/main android/app/src/main/kotlin/com/jarvis/hud
+          mkdir -p lib android/app/src/main/kotlin/com/jarvis/hud
           mv *.dart lib/ 2>/dev/null || true
           mv AndroidManifest.xml android/app/src/main/ 2>/dev/null || true
           mv MainActivity.kt android/app/src/main/kotlin/com/jarvis/hud/ 2>/dev/null || true
+          flutter create --platforms=android --no-overwrite .
+          if [ -f android/app/src/main/AndroidManifest.xml ] && ! grep -q "flutterEmbedding" android/app/src/main/AndroidManifest.xml; then
+            sed -i 's/<\/application>/    <meta-data android:name="flutterEmbedding" android:value="2" \/>\n  <\/application>/' android/app/src/main/AndroidManifest.xml
+          fi
 
       - name: Set up Java
         uses: actions/setup-java@v4
